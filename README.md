@@ -7,8 +7,8 @@ tractor–trailer model** that shows why articulated vehicles need different beh
 
 **Key findings (3 training seeds × 100 unseen evaluation episodes per policy)**
 
-- **Truck:** the learned policy was **about 30% faster** than the gap-acceptance baseline (6.0 vs 4.7 m/s)
-  with slightly fewer collisions (12.3% vs 14%), consistent across seeds.
+- **Truck:** the learned policy was **about 28% faster** than the gap-acceptance baseline (6.0 vs 4.7 m/s)
+  with a similar collision rate (12.3% ± 1.5 vs 14%); the speed gain was consistent across seeds.
 - **Reward sensitivity is vehicle-specific:** a stronger collision penalty (−5) cut car collisions by about
   70% (18.7% → 5.7%) but made the truck **freeze** (0% collisions at 0.3 m/s), a classic
   over-conservative "freezing robot" failure.
@@ -53,7 +53,9 @@ All policies are scored in the same environment. PPO values are mean ± std over
 **Interpretation**
 
 1. **The truck benefits most from learning.** A hand-written rule for a long, slow vehicle is
-   over-cautious (slow) yet still collides 14% of the time. PPO found a better balance of progress and safety.
+   over-cautious (slow) yet still collides 14% of the time. PPO was clearly faster at a similar
+   collision rate; the small collision difference is within seed-to-seed variation, so it is not a
+   significant safety gain.
 2. **The car case is easy for rules.** A short, fast car at a roundabout is handled perfectly by simple
    gap acceptance, while PPO with the default reward learned risky, speed-seeking behaviour.
 3. **The right safety–efficiency trade-off depends on the vehicle.** The same stronger penalty that made the
@@ -105,6 +107,7 @@ python plot_results.py && python plot_reward_sensitivity.py
 Long runs in the background (macOS, keeps the machine awake):
 
 ```bash
+mkdir -p logs
 nohup caffeinate -i bash run_all.sh > logs/run_all.log 2>&1 &
 ```
 
