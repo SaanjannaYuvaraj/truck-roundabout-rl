@@ -1,0 +1,5 @@
+radius_m,truck_trailer_offtracking_m,car_offtracking_m,truck_max_hitch_angle_deg
+15,2.03,0.24,28.7
+20,1.48,0.18,21.2
+25,1.17,0.14,16.8
+30,0.97,0.12,13.9

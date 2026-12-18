@@ -1,0 +1,9 @@
+gymnasium>=1.0
+highway-env>=1.9
+stable-baselines3>=2.3
+torch
+numpy
+pandas
+matplotlib
+tensorboard
+moviepy   # only needed for --video
