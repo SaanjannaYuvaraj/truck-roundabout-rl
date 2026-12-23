@@ -1,0 +1,9 @@
+{
+  "vehicle": "car",
+  "base_gap": 16.0,
+  "time_gap": 1.0,
+  "duration": 20,
+  "tuning_episodes": 50,
+  "objective": "exit_rate - 2*collision_rate",
+  "tuning_seed_offset": 20000
+}

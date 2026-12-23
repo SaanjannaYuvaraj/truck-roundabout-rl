@@ -25,10 +25,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vehicle", choices=["car", "rigid", "truck"], default="truck")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--timesteps", type=int, default=60_000)
+    ap.add_argument("--timesteps", type=int, default=100_000)
     ap.add_argument("--n_envs", type=int, default=4)
     ap.add_argument("--collision_reward", type=float, default=-1.0,
                     help="crash penalty; e.g. -5 for the reward-sensitivity experiment")
+    ap.add_argument("--duration", type=int, default=20,
+                    help="episode length in seconds; must match evaluation (see check_geometry.py)")
     args = ap.parse_args()
 
     tag = "" if args.collision_reward == -1.0 else f"_c{abs(args.collision_reward):g}"
@@ -37,7 +39,7 @@ def main():
     os.makedirs(run_dir, exist_ok=True)
 
     vec_env = make_vec_env(
-        lambda: make_env(args.vehicle, collision_reward=args.collision_reward),
+        lambda: make_env(args.vehicle, collision_reward=args.collision_reward, duration=args.duration),
         n_envs=args.n_envs,
         seed=args.seed,
         monitor_dir=run_dir,
